@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Aptos", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #112019;
+  --color-ink-muted: #405047;
+  --color-ink-subtle: #66756D;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F4F7F5;
+  --color-surface-subtle: #EDF2EF;
+  --color-line: #DEE7E1;
+  --color-line-strong: #C9D5CE;
+  --color-brand: #176B4D;
+  --color-brand-hover: #11583F;
+  --color-brand-soft: #EAF4EE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+  }
+
+  body {
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #BCE1CB;
+    color: #112019;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.pro-console {
+  box-shadow: 0 24px 60px -36px rgba(17, 32, 25, 0.42);
+}
+
+.surface-hover {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.surface-hover:hover {
+  border-color: #AABAB0;
+  transform: translateY(-2px);
+}
+
+.signal-line {
+  background-image: linear-gradient(90deg, #176B4D 0 42%, #DDE7E1 42% 100%);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-rise {
+  animation: rise-in 560ms ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 560ms 100ms ease-out both;
+}
+
+/* Subtle engineering grid background (very restrained, 1px hairline) */
+.bg-eng-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Tabular figures for metrics, versions, dates */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth hairline scroll marquee for partner strip */
+@keyframes marquee-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-x {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 38s linear infinite;
+}
+
+.animate-marquee-x:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-x {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
