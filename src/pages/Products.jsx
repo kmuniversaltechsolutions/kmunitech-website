@@ -42,8 +42,7 @@ export default function Products() {
               Platforms built in-house
             </h1>
             <p className="mt-4 text-[16.5px] leading-[1.65] text-[#475569]">
-              UniVerse is live in production, while UniLink, Nivora, Phamverse, and Unity Connecting Hub
-              are in active development or partner preview.
+              Through its diverse products – UniVers, UniLink, Pharmverse, and Nivora – KM UniTech aims to connect people, simplify processes, and create meaningful digital experiences. Our vision is to drive innovation and make technology accessible, impactful, and beneficial for everyone.
             </p>
           </div>
         </div>
@@ -86,9 +85,20 @@ export default function Products() {
 
                 <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12">
                   <div className="lg:col-span-7">
-                    <h2 className="text-[28px] font-bold tracking-[-0.025em] text-[#0A1628]">
-                      {product.name}
-                    </h2>
+                    <div className="flex items-center gap-3.5">
+                      {product.logo && (
+                        <img
+                          src={product.logo}
+                          alt={`${product.name} logo`}
+                          className={`${
+                            product.id === 'universe' ? 'h-16 w-16' : 'h-12 w-12'
+                          } shrink-0 rounded-lg border border-[#E2E8F0] object-cover`}
+                        />
+                      )}
+                      <h2 className="text-[28px] font-bold tracking-[-0.025em] text-[#0A1628]">
+                        {product.name}
+                      </h2>
+                    </div>
                     <p className="mt-1.5 text-[15.5px] font-medium text-[#1D4ED8]">
                       {product.tagline}
                     </p>

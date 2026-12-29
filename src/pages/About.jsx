@@ -159,11 +159,13 @@ export default function About() {
               >
                 <div className="flex items-center gap-3.5">
                   {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={`${member.name} profile`}
-                      className="h-[68px] w-[68px] shrink-0 rounded-lg border border-[#DEE7E1] object-cover object-center shadow-sm"
-                    />
+                    <div className="h-[78px] w-[78px] shrink-0 overflow-hidden rounded-lg border border-[#DEE7E1] bg-white p-1.5 shadow-sm">
+                      <img
+                        src={member.image}
+                        alt={`${member.name} profile`}
+                        className="h-full w-full rounded object-cover object-center"
+                      />
+                    </div>
                   ) : (
                     <span className="inline-flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-lg bg-[#0A1628] font-mono text-[15px] font-semibold text-white">
                       {member.initials}
@@ -225,11 +227,13 @@ export default function About() {
               >
                 <div className="flex items-center gap-3.5">
                   {member.image ? (
-                    <img
-                      src={member.image}
-                      alt={`${member.name} profile`}
-                      className="h-[68px] w-[68px] shrink-0 rounded-lg border border-[#DEE7E1] object-cover object-center shadow-sm"
-                    />
+                    <div className="h-[78px] w-[78px] shrink-0 overflow-hidden rounded-lg border border-[#DEE7E1] bg-white p-1.5 shadow-sm">
+                      <img
+                        src={member.image}
+                        alt={`${member.name} profile`}
+                        className="h-full w-full rounded object-cover object-center"
+                      />
+                    </div>
                   ) : (
                     <span className="inline-flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-lg bg-[#112019] font-mono text-[15px] font-semibold text-white">
                       {member.initials}
@@ -247,6 +251,14 @@ export default function About() {
                 <p className="mt-4 text-[13.5px] leading-[1.55] text-[#475569]">
                   {member.focus}
                 </p>
+                {member.email && (
+                  <a
+                    href={`mailto:${member.email}`}
+                    className="mt-3 inline-block truncate font-mono text-[12px] text-[#176B4D] hover:underline"
+                  >
+                    {member.email}
+                  </a>
+                )}
               </div>
             ))}
           </div>

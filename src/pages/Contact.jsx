@@ -52,8 +52,7 @@ export default function Contact() {
               Get in touch
             </h1>
             <p className="mt-4 text-[16.5px] leading-[1.65] text-[#475569]">
-              Reach out for project engineering, UniVerse / UniLink questions, workshops, or
-              partnerships. We typically respond within 24 business hours.
+              Have a question ,Contact us for product inquiries, project discussions, collaborations, workshops, or general support. Our team is here to help.
             </p>
           </div>
         </div>

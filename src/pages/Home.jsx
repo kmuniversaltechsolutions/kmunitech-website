@@ -48,28 +48,30 @@ export default function Home() {
             <div className="lg:col-span-6">
               <div className="mb-5 inline-flex items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 font-mono text-[11.5px] font-medium text-[#334155]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
-                ISO 9001:2015 Certified · MSME Startup
+                {cms?.home?.heroBadge || 'ISO 9001:2015 Certified · MSME Startup'}
               </div>
 
               <h1 className="animate-rise text-[42px] font-extrabold leading-[1.04] tracking-[-0.045em] text-[#112019] sm:text-[58px] lg:text-[64px]">
-                All domains.
-                <br />
-                One engineering partner.
+                {cms?.home?.heroTitle || 'All domain one destination'}
               </h1>
 
               <p className="animate-rise-delay mt-5 max-w-[530px] text-[17px] leading-[1.68] text-[#405047]">
-                KM UniTech builds custom software, operates in-house platforms{' '}
-                <strong className="font-semibold text-[#0A1628]">UniVerse</strong> and{' '}
-                <strong className="font-semibold text-[#0A1628]">UniLink</strong>, and
-                reinvests a meaningful share of profits into education and community impact.
+                {cms?.home?.heroDescription || (
+                  <>
+                    KM UniTech builds custom software, operates in-house platforms{' '}
+                    <strong className="font-semibold text-[#0A1628]">UniVerse</strong> and{' '}
+                    <strong className="font-semibold text-[#0A1628]">UniLink</strong>, and
+                    reinvests a meaningful share of profits into education and community impact.
+                  </>
+                )}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  to="/products"
+                  to={cms?.home?.primaryCtaHref || '/products'}
                   className="inline-flex items-center gap-2 rounded-md bg-[#176B4D] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#11583F]"
                 >
-                  Explore Platforms
+                  {cms?.home?.primaryCtaLabel || 'Explore Platforms'}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
@@ -139,7 +141,7 @@ export default function Home() {
           <SectionHeader
             index="01"
             eyebrow="Capabilities"
-            title="Six engineering domains, one accountable team"
+            title="Three engineering domains, one accountable team"
             description="Practical delivery across web, mobile, cloud, security, and analytics—aligned with the exact services we list and maintain."
             action={
               <Link
@@ -153,7 +155,7 @@ export default function Home() {
           />
 
           <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#E2E8F0] md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((svc) => (
+            {(cms?.services || SERVICES).map((svc) => (
               <article
                 key={svc.id}
                 id={`service-${svc.id}`}

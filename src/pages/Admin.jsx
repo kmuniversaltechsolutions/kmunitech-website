@@ -1,7 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LockKeyhole, LogOut, Plus, Save, ShieldCheck, Trash2, Upload } from 'lucide-react';
-import { PRODUCTS, SITE, TEAM, TESTIMONIALS } from '../data/siteConfig';
+import {
+  IMPACT_INITIATIVES,
+  IMPACT_PILLARS,
+  METRICS,
+  PARTNERS,
+  PILLARS,
+  PRODUCTS,
+  SERVICES,
+  SITE,
+  TEAM,
+  TEAM_MEMBERS,
+  TESTIMONIALS,
+  TIMELINE,
+} from '../data/siteConfig';
 
 const ADMIN_USERNAME = 'admin@kmunitech';
 const ADMIN_PASSWORD = 'Admin@100625';
@@ -19,9 +32,33 @@ const defaultContent = {
     location: SITE.location,
     founded: SITE.founded,
   },
+  home: {
+    heroBadge: 'ISO 9001:2015 Certified · MSME Startup',
+    heroTitle: 'All domain one destination',
+    heroDescription:
+      'KM UniTech builds custom software, operates in-house platforms UniVerse and UniLink, and reinvests a meaningful share of profits into education and community impact.',
+    primaryCtaLabel: 'Explore Platforms',
+    primaryCtaHref: '/products',
+    overviewTitle: 'kmunitech.in / overview',
+    overviewBadge: 'ISO 9001:2015',
+    overviewDomainsHeading: '03 ENGINEERING DOMAINS',
+    overviewFooterLeft: 'MSME — Udyam Registered',
+    overviewFooterRight: 'Est. 2025 · India',
+    capabilitiesEyebrow: 'Capabilities',
+    capabilitiesTitle: 'End-to-end engineering across six domains',
+    capabilitiesDescription: 'From custom software and mobile apps to cloud infrastructure, security hardening, and analytics.',
+  },
   products: PRODUCTS,
   team: TEAM,
+  teamMembers: TEAM_MEMBERS,
   testimonials: TESTIMONIALS,
+  services: SERVICES,
+  metrics: METRICS,
+  pillars: PILLARS,
+  partners: PARTNERS,
+  timeline: TIMELINE,
+  impactPillars: IMPACT_PILLARS,
+  impactInitiatives: IMPACT_INITIATIVES,
   photos: {
     logo: '/km-unitech-logo.jpg',
   },
@@ -36,6 +73,7 @@ function loadContent() {
       ...defaultContent,
       ...parsed,
       site: { ...defaultContent.site, ...parsed.site },
+      home: { ...defaultContent.home, ...parsed.home },
       photos: { ...defaultContent.photos, ...parsed.photos },
     };
   } catch {
@@ -100,6 +138,14 @@ export default function Admin() {
       products: { id: `product-${Date.now()}`, name: 'New Product', category: 'Digital Platform', status: 'IN DEVELOPMENT', statusTone: 'dev', version: 'preview', tagline: '', description: '', capabilities: [], ctaLabel: 'Learn More', ctaHref: '/contact', external: false, specs: [] },
       team: { name: 'New Team Member', role: 'Role', focus: '', initials: 'NT', email: '', linkedin: null },
       testimonials: { quote: '', author: '', role: '', initials: '' },
+      services: { id: `service-${Date.now()}`, title: 'New Service', summary: '', deliverables: [] },
+      metrics: { value: '0', label: 'New Metric', note: '' },
+      pillars: { index: '01', title: 'New Pillar', summary: '' },
+      teamMembers: { name: 'New Member', role: 'Role', initials: 'NM', image: '' },
+      timeline: { date: '01/01/26', title: 'New Milestone', detail: '', tag: 'Milestone' },
+      partners: { name: 'New Partner', sector: 'Sector', code: 'NP', image: '' },
+      impactPillars: { id: `pillar-${Date.now()}`, index: '01', title: 'New Impact Pillar', summary: '' },
+      impactInitiatives: { index: '01', title: 'New Initiative', summary: '', outcomes: [] },
     };
     setContent((current) => ({ ...current, [section]: [...current[section], templates[section]] }));
   };
@@ -158,10 +204,19 @@ export default function Admin() {
 
   const tabs = [
     ['site', 'Site Details'],
+    ['home', 'Home Page'],
     ['products', 'Products'],
-    ['team', 'Team'],
+    ['services', 'Services'],
+    ['metrics', 'Metrics'],
+    ['pillars', 'Pillars'],
+    ['team', 'Behind KM UniTech'],
+    ['teamMembers', 'Team Members'],
+    ['timeline', 'Milestones'],
+    ['partners', 'Collaborations'],
     ['testimonials', 'Testimonials'],
-    ['photos', 'Photos'],
+    ['impactPillars', 'Impact Pillars'],
+    ['impactInitiatives', 'Active Impact Programs'],
+    ['photos', 'Website Logo'],
   ];
 
   return (
@@ -208,6 +263,30 @@ export default function Admin() {
                       <textarea value={value} onChange={(event) => updateSection('site', { ...content.site, [key]: event.target.value })} rows={4} className="w-full resize-y rounded-lg border border-[#C9D5CE] px-3.5 py-2.5 text-[14px] text-[#112019] outline-none focus:border-[#176B4D]" />
                     ) : (
                       <input value={value} onChange={(event) => updateSection('site', { ...content.site, [key]: event.target.value })} className="w-full rounded-lg border border-[#C9D5CE] px-3.5 py-2.5 text-[14px] text-[#112019] outline-none focus:border-[#176B4D]" />
+                    )}
+                  </label>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'home' && (
+              <div className="grid gap-5 sm:grid-cols-2">
+                {Object.entries(content.home).map(([key, value]) => (
+                  <label key={key} className={`block ${key === 'heroDescription' ? 'sm:col-span-2' : ''}`}>
+                    <span className="mb-1.5 block text-[12.5px] font-semibold capitalize text-[#405047]">{key.replace(/([A-Z])/g, ' $1')}</span>
+                    {key === 'heroDescription' ? (
+                      <textarea
+                        value={value}
+                        onChange={(event) => updateSection('home', { ...content.home, [key]: event.target.value })}
+                        rows={3}
+                        className="w-full resize-y rounded-lg border border-[#C9D5CE] px-3.5 py-2.5 text-[14px] text-[#112019] outline-none focus:border-[#176B4D]"
+                      />
+                    ) : (
+                      <input
+                        value={value}
+                        onChange={(event) => updateSection('home', { ...content.home, [key]: event.target.value })}
+                        className="w-full rounded-lg border border-[#C9D5CE] px-3.5 py-2.5 text-[14px] text-[#112019] outline-none focus:border-[#176B4D]"
+                      />
                     )}
                   </label>
                 ))}
@@ -294,6 +373,93 @@ export default function Admin() {
                     ))}
                     <button type="button" onClick={() => removeArrayItem('testimonials', index)} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#E7CACA] px-3 text-[12.5px] font-semibold text-[#9B2C2C] hover:bg-[#FEF2F2] sm:col-span-2"><Trash2 className="h-4 w-4" /> Remove Feedback</button>
                   </article>
+                ))}
+              </div>
+            )}
+
+            {['services', 'metrics', 'pillars', 'teamMembers', 'timeline', 'partners', 'impactPillars', 'impactInitiatives'].includes(activeTab) && (
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-[13px] leading-5 text-[#66756D]">Edit, add, or remove {activeTab.replace(/([A-Z])/g, ' $1').toLowerCase()} entries.</p>
+                  <button type="button" onClick={() => addArrayItem(activeTab)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#176B4D] px-3.5 py-2 text-[12.5px] font-semibold text-white hover:bg-[#11583F]">
+                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    Add Item
+                  </button>
+                </div>
+                {(content[activeTab] || []).map((item, idx) => (
+                  <div key={item.id || item.name || item.title || idx} className="rounded-xl border border-[#DEE7E1] bg-[#F8FAF9] p-4 sm:p-5">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#66756D]">Item #{idx + 1}</span>
+                      <button type="button" onClick={() => removeArrayItem(activeTab, idx)} className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#B91C1C] hover:underline">
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Remove
+                      </button>
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {Object.entries(item).map(([field, val]) => (
+                        <label key={field} className={`block ${typeof val === 'string' && val.length > 60 ? 'sm:col-span-2' : ''}`}>
+                          <span className="mb-1 block text-[11.5px] font-semibold capitalize text-[#405047]">{field.replace(/([A-Z])/g, ' $1')}</span>
+                          {Array.isArray(val) ? (
+                            <input
+                              value={val.join(', ')}
+                              onChange={(e) => updateArrayItem(activeTab, idx, field, e.target.value.split(',').map((s) => s.trim()).filter(Boolean))}
+                              className="w-full rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[13px] text-[#112019] outline-none focus:border-[#176B4D]"
+                              placeholder="Comma-separated values"
+                            />
+                          ) : typeof val === 'string' && val.length > 60 ? (
+                            <textarea
+                              value={val}
+                              onChange={(e) => updateArrayItem(activeTab, idx, field, e.target.value)}
+                              rows={2}
+                              className="w-full resize-y rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[13px] text-[#112019] outline-none focus:border-[#176B4D]"
+                            />
+                          ) : (
+                            <input
+                              value={val ?? ''}
+                              onChange={(e) => updateArrayItem(activeTab, idx, field, e.target.value)}
+                              className="w-full rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[13px] text-[#112019] outline-none focus:border-[#176B4D]"
+                            />
+                          )}
+                        </label>
+                      ))}
+                      {activeTab === 'partners' && (
+                        <div className="sm:col-span-2">
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#405047]">Partner Image / Logo</span>
+                          <div className="flex flex-wrap items-center gap-3">
+                            {item.image && (
+                              <img src={item.image} alt={item.name || 'Partner'} className="h-10 w-10 rounded-lg border border-[#DEE7E1] object-cover" />
+                            )}
+                            <input
+                              value={item.image ?? ''}
+                              onChange={(e) => updateArrayItem(activeTab, idx, 'image', e.target.value)}
+                              placeholder="Image URL or upload below"
+                              className="min-w-[200px] flex-1 rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[13px] text-[#112019] outline-none focus:border-[#176B4D]"
+                            />
+                            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[12.5px] font-semibold text-[#112019] hover:bg-[#F4F7F5]">
+                              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                              Upload Image
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file) return;
+                                  const reader = new FileReader();
+                                  reader.onload = () => {
+                                    if (typeof reader.result === 'string') {
+                                      updateArrayItem(activeTab, idx, 'image', reader.result);
+                                    }
+                                  };
+                                  reader.readAsDataURL(file);
+                                }}
+                              />
+                            </label>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 ))}
               </div>
             )}

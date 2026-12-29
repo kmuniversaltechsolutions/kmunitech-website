@@ -58,18 +58,18 @@ export default function SocialImpact() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
               <div className="overflow-hidden rounded-xl border border-[#CBD5E1] bg-white">
                 <img
-                  src="https://www.kmunitech.in/videos/secondimg.jpeg"
+                  src="/community-empowerment.jpeg"
                   alt="KM UniTech community empowerment initiative"
-                  className="h-44 w-full object-cover"
+                  className="h-60 w-full object-cover"
                 />
-                <div className="p-5">
+                <div className="p-4">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1D4ED8]">
                     Approach 01
                   </p>
-                  <h2 className="mt-2 text-[16px] font-bold text-[#0A1628]">
+                  <h2 className="mt-1.5 text-[15px] font-bold text-[#0A1628]">
                     Community Empowerment
                   </h2>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#475569]">
+                  <p className="mt-1 text-[13px] leading-[1.5] text-[#475569]">
                     Long-term skill building via workshops, mentorship, and student learning hubs.
                   </p>
                 </div>
@@ -78,7 +78,7 @@ export default function SocialImpact() {
                 <img
                   src="https://www.kmunitech.in/videos/firstimg.jpeg"
                   alt="KM UniTech NGO support initiative"
-                  className="h-44 w-full object-cover"
+                  className="h-60 w-full object-cover"
                 />
                 <div className="p-5">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1D4ED8]">
@@ -190,28 +190,6 @@ export default function SocialImpact() {
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-8 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={prev}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0A1628] hover:bg-[#F8FAFC]"
-                    aria-label="Previous initiative"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={next}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0A1628] hover:bg-[#F8FAFC]"
-                    aria-label="Next initiative"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                  <span className="ml-2 font-mono text-[12px] text-[#64748B] tabular-nums">
-                    {current.index} / 0{IMPACT_INITIATIVES.length}
-                  </span>
-                </div>
               </div>
 
               <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 lg:col-span-5">

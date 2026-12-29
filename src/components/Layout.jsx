@@ -217,7 +217,9 @@ export default function Layout({ children }) {
                 Services
               </h3>
               <ul className="mt-4 space-y-2.5 text-[13.5px]">
-                {SERVICES.map((svc) => (
+                {SERVICES.filter(
+                  (svc) => !['Cloud Services', 'Cybersecurity', 'Data Analytics'].includes(svc.title)
+                ).map((svc) => (
                   <li key={svc.id}>
                     <Link
                       to={`/#service-${svc.id}`}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Layers, Cpu, HeartHandshake } from 'lucide-react';
-import { SERVICES, PRODUCTS, IMPACT_PILLARS } from '../data/siteConfig';
+import { SERVICES, PRODUCTS, IMPACT_PILLARS, getSavedCmsContent } from '../data/siteConfig';
 
 const TABS = [
   { id: 'services', label: 'Domains', icon: Layers },
@@ -15,6 +15,10 @@ const TABS = [
  */
 export default function HeroArchitecture() {
   const [activeTab, setActiveTab] = useState('services');
+  const cms = getSavedCmsContent();
+  const services = cms?.services || SERVICES;
+  const products = cms?.products || PRODUCTS;
+  const impactPillars = cms?.impactPillars || IMPACT_PILLARS;
 
   return (
     <div className="overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-[0_1px_2px_rgba(10,22,40,0.04),0_12px_32px_-16px_rgba(10,22,40,0.12)]">
@@ -25,7 +29,7 @@ export default function HeroArchitecture() {
           <span className="hidden h-2.5 w-2.5 shrink-0 rounded-full bg-[#CBD5E1] sm:inline-block" aria-hidden="true" />
           <span className="hidden h-2.5 w-2.5 shrink-0 rounded-full bg-[#CBD5E1] sm:inline-block" aria-hidden="true" />
           <span className="truncate font-mono text-[11px] font-medium text-[#64748B] sm:ml-2">
-            kmunitech.in / overview
+            {cms?.home?.overviewTitle || 'kmunitech.in / overview'}
           </span>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#15803D]">
@@ -69,7 +73,7 @@ export default function HeroArchitecture() {
           <div>
             <div className="mb-3 flex items-center justify-between gap-2">
               <p className="truncate font-mono text-[11px] uppercase tracking-[0.06em] text-[#64748B]">
-                06 Engineering Domains
+                {cms?.home?.overviewDomainsHeading || '03 Engineering Domains'}
               </p>
               <a
                 href="#services"

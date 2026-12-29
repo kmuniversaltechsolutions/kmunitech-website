@@ -61,12 +61,12 @@ export const METRICS = [
     note: 'UniVerse, UniLink, Nivora, Phamverse & Unity Hub',
   },
   {
-    value: '10',
+    value: ' 10',
     label: 'Core Team Members',
     note: 'Engineering, ops & community specialists',
   },
   {
-    value: '6',
+    value: '3',
     label: 'Service Domains',
     note: 'End-to-end delivery under one roof',
   },
@@ -106,39 +106,6 @@ export const SERVICES = [
     tag: 'iOS · Android',
     icon: 'Smartphone',
   },
-  {
-    id: 'cloud-services',
-    index: '04',
-    title: 'Cloud Services',
-    short: 'Pragmatic hosting, CI/CD automation, and cost-aware infrastructure across cloud providers.',
-    details:
-      'We set up repeatable environments, monitoring alerts, and backup policies so teams spend less time fighting deployments and more time shipping.',
-    deliverables: ['Cloud Architecture & Setup', 'CI/CD Deployment Pipelines', 'Observability & Backups'],
-    tag: 'CI/CD',
-    icon: 'Cloud',
-  },
-  {
-    id: 'cybersecurity',
-    index: '05',
-    title: 'Cybersecurity',
-    short: 'Security hardening, authentication reviews, and practical risk checks for growing products.',
-    details:
-      'Before launch or scale, we audit access controls, dependency vulnerabilities, and data handling practices to keep user trust intact.',
-    deliverables: ['App & API Security Reviews', 'Auth & Access Hardening', 'Secure Deployment Checklists'],
-    tag: 'Hardening',
-    icon: 'ShieldCheck',
-  },
-  {
-    id: 'data-analytics',
-    index: '06',
-    title: 'Data Analytics',
-    short: 'Structured reporting pipelines, operational dashboards, and actionable product metrics.',
-    details:
-      'Turn scattered operational data into clear, decision-ready views that help founders and educators track what actually moves the needle.',
-    deliverables: ['KPI & Operations Dashboards', 'Data Cleaning & Pipelines', 'Analytics Instrumentation'],
-    tag: 'Dashboards',
-    icon: 'BarChart3',
-  },
 ];
 
 export const PILLARS = [
@@ -168,6 +135,7 @@ export const PRODUCTS = [
   {
     id: 'universe',
     name: 'UniVerse',
+    logo: '/universe-logo.jpeg',
     category: 'EdTech Platform',
     status: 'LIVE',
     statusTone: 'live',
@@ -193,6 +161,7 @@ export const PRODUCTS = [
   {
     id: 'unilink',
     name: 'UniLink',
+    logo: '/unilink-logo.jpeg',
     category: 'Networking Platform',
     status: 'IN DEVELOPMENT',
     statusTone: 'dev',
@@ -238,6 +207,7 @@ export const PRODUCTS = [
   {
     id: 'phamverse',
     name: 'Phamverse',
+    logo: '/phamverse-logo.jpeg',
     category: 'Pharmaceutical Platform',
     status: 'IN DEVELOPMENT',
     statusTone: 'dev',
@@ -353,6 +323,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'SP',
     image: '/sanajay-prasath-s.jpeg',
+    email: 'sanjayprasath.kmu@gmail.com',
   },
   {
     name: 'Partheesh D',
@@ -360,6 +331,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'PD',
     image: '/partheesh-d.jpeg',
+    email: 'partheesh.kmu@gmail.com',
   },
   {
     name: 'Periyannan Ratish N',
@@ -367,6 +339,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'PR',
     image: '/periyannan-ratish-n.jpeg',
+    email: 'periyannanratish.kmu@gmail.com',
   },
   {
     name: 'Suhail Hussain A',
@@ -374,6 +347,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'SH',
     image: '/suhail-hussain-a.jpeg',
+    email: 'suhail.kmu@gmail.com',
   },
   {
     name: 'Santhosh R',
@@ -381,6 +355,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'SR',
     image: '/santhosh-r.jpeg',
+    email: 'santhoshr.kmu@gmail.com',
   },
   {
     name: 'Vignesh D',
@@ -388,6 +363,7 @@ export const TEAM_MEMBERS = [
     focus: 'Supporting KM UniTech programs and delivery.',
     initials: 'VD',
     image: '/vignesh-d.jpeg',
+    email: 'vignesh27.kmu@gmail.com',
   },
 ];
 
@@ -397,25 +373,25 @@ export const TEAM_MEMBERS = [
  */
 export const TIMELINE = [
   {
-    date: '2025-07',
+    date: '10/07/25',
     title: 'KM UniTech Founded',
     detail: 'Established to unify software delivery, product engineering, and community-backed initiatives under one organization.',
     tag: 'Milestone',
   },
   {
-    date: '2026-05',
+    date: '27/05/26',
     title: 'ISO 9001:2015 Certification',
     detail: 'Formalized quality management standards across project scoping, execution, and documentation.',
     tag: 'Compliance',
   },
   {
-    date: '2026-07',
+    date: '10/07/26',
     title: 'kmunitech.in Platform Launch',
     detail: 'Released the company web presence to centralize service capabilities, partner onboarding, and public updates.',
     tag: 'Launch',
   },
   {
-    date: '2026-08',
+    date: '10/08/26',
     title: 'UniVerse EdTech Rollout',
     detail: 'Shipped the first in-house product to production at universe.kmunitech.in while initiating UniLink development.',
     tag: 'Product',
