@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle, Clock } from 'lucide-react';
-import { SERVICES, SITE } from '../data/siteConfig';
+import { SERVICES, SITE, getSavedCmsContent } from '../data/siteConfig';
 
 export default function Contact() {
+  const cms = getSavedCmsContent();
+  const site = { ...SITE, ...cms?.site };
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get('service');
   const initialTopic = searchParams.get('topic');
@@ -75,10 +77,10 @@ export default function Contact() {
                     This front-end redesign preview does not send live emails yet. You can connect
                     it to your API/Formspree endpoint or email directly at{' '}
                     <a
-                      href={`mailto:${SITE.email}`}
+                      href={`mailto:${site.email}`}
                       className="font-semibold text-[#1D4ED8] underline"
                     >
-                      {SITE.email}
+                      {site.email}
                     </a>
                     .
                   </p>
@@ -198,10 +200,10 @@ export default function Contact() {
                   Send project scopes, questions, or formal proposals straight to our inbox.
                 </p>
                 <a
-                  href={`mailto:${SITE.email}`}
+                  href={`mailto:${site.email}`}
                   className="mt-3 inline-flex items-center gap-1.5 font-mono text-[13.5px] font-medium text-[#1D4ED8] hover:underline"
                 >
-                  {SITE.email}
+                  {site.email}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>

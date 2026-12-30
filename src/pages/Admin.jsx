@@ -59,6 +59,25 @@ const defaultContent = {
   timeline: TIMELINE,
   impactPillars: IMPACT_PILLARS,
   impactInitiatives: IMPACT_INITIATIVES,
+  upcomingEvents: [],
+  completedEvents: [
+    {
+      src: 'https://media.licdn.com/dms/image/v2/D5622AQELSWa_ScVKKA/feedshare-shrink_800/B56Z7E2I7bKYAc-/0/1781418987480?e=1800489600&v=beta&t=DzHlH27vQ7-EZOoZi92P-wdP3M5E5PfLz6ndyoB1gEI',
+      alt: 'KM UniTech Completed Event 1',
+    },
+    {
+      src: 'https://media.licdn.com/dms/image/v2/D5622AQFjMHKApWaoUA/feedshare-shrink_800/B56Z7E2I80KYAg-/0/1781418987598?e=1800489600&v=beta&t=oM1w5lngzWw3TaTC03Rcv0DvNSIPZbLG2ME1R1YFqkE',
+      alt: 'KM UniTech Completed Event 2',
+    },
+    {
+      src: 'https://media.licdn.com/dms/image/v2/D5622AQFT6lMSez44uw/feedshare-shrink_800/B56Z7E2I56GQAc-/0/1781418987381?e=1800489600&v=beta&t=Ie0MgZXNHQ6C0G66hHdbEaUhj1jvwAFTRj6Ghpnoqq0',
+      alt: 'KM UniTech Completed Event 3',
+    },
+    {
+      src: 'https://media.licdn.com/dms/image/v2/D5622AQGqjt6xbkpjKA/feedshare-shrink_800/B56Z7E2I5hHUAc-/0/1781418987363?e=1800489600&v=beta&t=oMraQJVfWQKp8bwX3fkVaJE9_LZ6PiJ68O6XIZJ9Mks',
+      alt: 'KM UniTech Completed Event 4',
+    },
+  ],
   photos: {
     logo: '/km-unitech-logo.jpg',
   },
@@ -146,6 +165,8 @@ export default function Admin() {
       partners: { name: 'New Partner', sector: 'Sector', code: 'NP', image: '' },
       impactPillars: { id: `pillar-${Date.now()}`, index: '01', title: 'New Impact Pillar', summary: '' },
       impactInitiatives: { index: '01', title: 'New Initiative', summary: '', outcomes: [] },
+      upcomingEvents: { src: '', alt: 'Upcoming Event Poster' },
+      completedEvents: { src: '', alt: 'Completed Event Poster' },
     };
     setContent((current) => ({ ...current, [section]: [...current[section], templates[section]] }));
   };
@@ -216,6 +237,8 @@ export default function Admin() {
     ['testimonials', 'Testimonials'],
     ['impactPillars', 'Impact Pillars'],
     ['impactInitiatives', 'Active Impact Programs'],
+    ['upcomingEvents', 'Upcoming Events'],
+    ['completedEvents', 'Completed Events'],
     ['photos', 'Website Logo'],
   ];
 
@@ -377,7 +400,7 @@ export default function Admin() {
               </div>
             )}
 
-            {['services', 'metrics', 'pillars', 'teamMembers', 'timeline', 'partners', 'impactPillars', 'impactInitiatives'].includes(activeTab) && (
+            {['services', 'metrics', 'pillars', 'teamMembers', 'timeline', 'partners', 'impactPillars', 'impactInitiatives', 'upcomingEvents', 'completedEvents'].includes(activeTab) && (
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[13px] leading-5 text-[#66756D]">Edit, add, or remove {activeTab.replace(/([A-Z])/g, ' $1').toLowerCase()} entries.</p>
@@ -387,7 +410,7 @@ export default function Admin() {
                   </button>
                 </div>
                 {(content[activeTab] || []).map((item, idx) => (
-                  <div key={item.id || item.name || item.title || idx} className="rounded-xl border border-[#DEE7E1] bg-[#F8FAF9] p-4 sm:p-5">
+                  <div key={idx} className="rounded-xl border border-[#DEE7E1] bg-[#F8FAF9] p-4 sm:p-5">
                     <div className="mb-3 flex items-center justify-between">
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#66756D]">Item #{idx + 1}</span>
                       <button type="button" onClick={() => removeArrayItem(activeTab, idx)} className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#B91C1C] hover:underline">
@@ -422,22 +445,24 @@ export default function Admin() {
                           )}
                         </label>
                       ))}
-                      {activeTab === 'partners' && (
+                      {(activeTab === 'partners' || activeTab === 'upcomingEvents' || activeTab === 'completedEvents') && (
                         <div className="sm:col-span-2">
-                          <span className="mb-1 block text-[11.5px] font-semibold text-[#405047]">Partner Image / Logo</span>
+                          <span className="mb-1 block text-[11.5px] font-semibold text-[#405047]">
+                            {activeTab === 'partners' ? 'Partner Image / Logo' : 'Event Poster Image'}
+                          </span>
                           <div className="flex flex-wrap items-center gap-3">
-                            {item.image && (
-                              <img src={item.image} alt={item.name || 'Partner'} className="h-10 w-10 rounded-lg border border-[#DEE7E1] object-cover" />
+                            {(item.image || item.src) && (
+                              <img src={item.image || item.src} alt={item.name || item.alt || 'Poster'} className="h-12 w-12 rounded-lg border border-[#DEE7E1] object-cover" />
                             )}
                             <input
-                              value={item.image ?? ''}
-                              onChange={(e) => updateArrayItem(activeTab, idx, 'image', e.target.value)}
+                              value={(activeTab === 'partners' ? item.image : item.src) ?? ''}
+                              onChange={(e) => updateArrayItem(activeTab, idx, activeTab === 'partners' ? 'image' : 'src', e.target.value)}
                               placeholder="Image URL or upload below"
                               className="min-w-[200px] flex-1 rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[13px] text-[#112019] outline-none focus:border-[#176B4D]"
                             />
                             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#C9D5CE] bg-white px-3 py-2 text-[12.5px] font-semibold text-[#112019] hover:bg-[#F4F7F5]">
                               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-                              Upload Image
+                              Upload Poster
                               <input
                                 type="file"
                                 accept="image/*"
@@ -448,7 +473,7 @@ export default function Admin() {
                                   const reader = new FileReader();
                                   reader.onload = () => {
                                     if (typeof reader.result === 'string') {
-                                      updateArrayItem(activeTab, idx, 'image', reader.result);
+                                      updateArrayItem(activeTab, idx, activeTab === 'partners' ? 'image' : 'src', reader.result);
                                     }
                                   };
                                   reader.readAsDataURL(file);

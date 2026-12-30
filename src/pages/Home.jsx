@@ -114,7 +114,7 @@ export default function Home() {
       <section aria-label="Organization overview" className="border-b border-[#E2E8F0] bg-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="grid grid-cols-2 divide-y divide-[#E2E8F0] md:grid-cols-4 md:divide-x md:divide-y-0">
-            {METRICS.map((metric, index) => (
+            {(cms?.metrics || METRICS).map((metric, index) => (
               <div
                 key={metric.label}
                 className="surface-hover relative px-3 py-8 odd:pl-0 md:px-7 md:py-10 md:first:pl-0"
@@ -141,7 +141,7 @@ export default function Home() {
           <SectionHeader
             index="01"
             eyebrow="Capabilities"
-            title="Three engineering domains, one accountable team"
+            title={cms?.home?.capabilitiesTitle || 'Three engineering domains, one accountable team'}
             description="Practical delivery across web, mobile, cloud, security, and analytics—aligned with the exact services we list and maintain."
             action={
               <Link
@@ -227,7 +227,7 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              {PILLARS.map((pillar, i) => (
+              {(cms?.pillars || PILLARS).map((pillar, i) => (
                 <div
                   key={pillar.label}
                   className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-6"
@@ -268,19 +268,30 @@ export default function Home() {
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PRODUCTS.map((product) => (
+            {(cms?.products || PRODUCTS).map((product) => (
               <div
                 key={product.id}
                 className="flex flex-col rounded-xl border border-[#E2E8F0] bg-white p-7"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#64748B]">
-                      {product.category}
-                    </p>
-                    <h3 className="mt-1.5 text-[24px] font-bold tracking-[-0.025em] text-[#0A1628]">
-                      {product.name}
-                    </h3>
+                  <div className="flex items-center gap-3.5">
+                    {product.logo && (
+                      <img
+                        src={product.logo}
+                        alt={`${product.name} logo`}
+                        className={`${
+                          product.id === 'universe' ? 'h-14 w-14' : 'h-11 w-11'
+                        } shrink-0 rounded-lg border border-[#E2E8F0] object-cover`}
+                      />
+                    )}
+                    <div>
+                      <p className="font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#64748B]">
+                        {product.category}
+                      </p>
+                      <h3 className="mt-1.5 text-[24px] font-bold tracking-[-0.025em] text-[#0A1628]">
+                        {product.name}
+                      </h3>
+                    </div>
                   </div>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold ${
@@ -364,7 +375,7 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              {IMPACT_PILLARS.map((pillar) => (
+              {(cms?.impactPillars || IMPACT_PILLARS).map((pillar) => (
                 <div
                   key={pillar.id}
                   className="rounded-xl border border-[#E2E8F0] bg-white p-5"

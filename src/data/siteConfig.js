@@ -40,6 +40,7 @@ export const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Collaboration', to: '/collaboration' },
+  { label: 'Events', to: '/events' },
   { label: 'Social Impact', to: '/social-impact' },
   { label: 'Contact', to: '/contact' },
   { label: 'About', to: '/about' },
@@ -248,14 +249,14 @@ export const PRODUCTS = [
 ];
 
 export const PARTNERS = [
-  { name: 'Hyper Hub', sector: 'Startup Community', code: 'HH' },
-  { name: 'U Grade', sector: 'Education', code: 'UG' },
-  { name: 'Combo Square', sector: 'Technology', code: 'CS' },
-  { name: 'Eagles Eye', sector: 'Advisory & Ops', code: 'EE' },
-  { name: 'Build Buddies', sector: 'Student Builders', code: 'BB' },
-  { name: 'Habits Harvesting', sector: 'Personal Growth', code: 'HHV' },
-  { name: 'Witercients Academy', sector: 'Learning & Skills', code: 'WA' },
-  { name: 'People School', sector: 'Learning Community', code: 'PS' },
+  { name: 'Tech Teens Hub', sector: 'Student Empowerment & Networking', code: 'TTH' },
+  { name: 'ComboSquare', sector: 'Innovation & Skill Development', code: 'CS' },
+  { name: 'PeopleSchool', sector: 'Community-Driven Learning', code: 'PS' },
+  { name: 'Commudle Developers Network', sector: 'Developer Collaboration & Innovation', code: 'CDN' },
+  { name: 'Witercients Academy', sector: 'Learning & Academic Growth', code: 'WA' },
+  { name: 'GDG DCE', sector: 'Technology & Developer Community', code: 'GDG' },
+  { name: 'Rotaract Club DCE', sector: 'Leadership & Social Impact', code: 'RCD' },
+  { name: 'White Devils', sector: 'Technology & Creative Innovation', code: 'WD' },
 ];
 
 export const TESTIMONIALS = [
@@ -373,7 +374,7 @@ export const TEAM_MEMBERS = [
  */
 export const TIMELINE = [
   {
-    date: '10/07/25',
+    date: '10/06/26',
     title: 'KM UniTech Founded',
     detail: 'Established to unify software delivery, product engineering, and community-backed initiatives under one organization.',
     tag: 'Milestone',
@@ -386,7 +387,7 @@ export const TIMELINE = [
   },
   {
     date: '10/07/26',
-    title: 'kmunitech.in Platform Launch',
+    title: 'Officially Launched',
     detail: 'Released the company web presence to centralize service capabilities, partner onboarding, and public updates.',
     tag: 'Launch',
   },

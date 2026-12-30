@@ -7,6 +7,10 @@ import { METRICS, PILLARS, SITE, TEAM, TEAM_MEMBERS, TIMELINE, getSavedCmsConten
 export default function About() {
   const cms = getSavedCmsContent();
   const team = cms?.team || TEAM;
+  const metrics = cms?.metrics || METRICS;
+  const pillars = cms?.pillars || PILLARS;
+  const teamMembers = cms?.teamMembers || TEAM_MEMBERS;
+  const timeline = cms?.timeline || TIMELINE;
   useEffect(() => {
     document.title = `About — ${SITE.name}`;
   }, []);
@@ -99,7 +103,7 @@ export default function About() {
       <section className="border-b border-[#E2E8F0] bg-white">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <div className="grid grid-cols-2 divide-y divide-[#E2E8F0] md:grid-cols-4 md:divide-x md:divide-y-0">
-            {METRICS.map((m) => (
+            {metrics.map((m) => (
               <div key={m.label} className="px-3 py-8 odd:pl-0 md:px-7 md:first:pl-0">
                 <p className="font-mono text-[30px] font-semibold text-[#0A1628] tabular-nums">
                   {m.value}
@@ -121,7 +125,7 @@ export default function About() {
             title="How we think about building"
           />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((item, idx) => (
+            {pillars.map((item, idx) => (
               <div
                 key={item.label}
                 className="flex flex-col rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
@@ -220,7 +224,7 @@ export default function About() {
           />
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM_MEMBERS.map((member) => (
+            {teamMembers.map((member) => (
               <div
                 key={member.name}
                 className="flex flex-col rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
@@ -276,7 +280,7 @@ export default function About() {
           />
 
           <div className="mt-10 overflow-hidden rounded-xl border border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-            {TIMELINE.map((entry) => (
+            {timeline.map((entry) => (
               <div
                 key={entry.date}
                 className="grid grid-cols-1 gap-3 bg-white p-6 md:grid-cols-12 md:items-center"

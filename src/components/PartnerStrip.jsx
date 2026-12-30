@@ -1,12 +1,14 @@
 import React from 'react';
-import { PARTNERS } from '../data/siteConfig';
+import { PARTNERS, getSavedCmsContent } from '../data/siteConfig';
 
 /**
  * Clean monochrome partner wordmark strip with subtle border tiles.
  * Eliminates broken external CDN logo links.
  */
 export default function PartnerStrip() {
-  const repeated = [...PARTNERS, ...PARTNERS];
+  const cms = getSavedCmsContent();
+  const partners = cms?.partners || PARTNERS;
+  const repeated = [...partners, ...partners];
 
   return (
     <section

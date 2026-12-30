@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Handshake, Lightbulb, HeartHandshake, Globe2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Handshake, Lightbulb, HeartHandshake, Globe2 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
-import { PARTNERS, SITE } from '../data/siteConfig';
+import { PARTNERS, SITE, getSavedCmsContent } from '../data/siteConfig';
 
 const BENEFITS = [
   {
@@ -27,7 +27,48 @@ const BENEFITS = [
   },
 ];
 
+const POSTER_FILES = [
+  'WhatsApp Image 2026-12-29 at 9.53.18 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.18 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.18 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.19 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.19 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.19 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.20 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.21 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.22 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.24 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.26 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.26 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.27 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.27 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.27 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.28 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.28 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.28 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.29 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.29 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.29 AM.jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.30 AM (1).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.30 AM (2).jpeg',
+  'WhatsApp Image 2026-12-29 at 9.53.30 AM.jpeg',
+];
+
+const POSTER_SLIDES = Array.from({ length: 6 }, (_, i) =>
+  POSTER_FILES.slice(i * 4, i * 4 + 4)
+);
+
 export default function Collaboration() {
+  const cms = getSavedCmsContent();
+  const partners = cms?.partners || PARTNERS;
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSlideIndex((i) => (i + 1) % POSTER_SLIDES.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, []);
   const [form, setForm] = useState({
     organization: '',
     contactName: '',
@@ -113,7 +154,7 @@ export default function Collaboration() {
           />
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PARTNERS.map((partner) => (
+            {partners.map((partner) => (
               <div
                 key={partner.name}
                 className="flex items-center gap-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
@@ -128,6 +169,75 @@ export default function Collaboration() {
                   <p className="truncate text-[12px] text-[#64748B]">{partner.sector}</p>
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Collaboration Posters Carousel (24 posters, 6 slides of 2x2 grid) */}
+      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              index="02"
+              eyebrow="Posters"
+              title="Collaboration highlights"
+              description="24 event and partnership posters across our community and ecosystem collaborations."
+            />
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => setSlideIndex((i) => (i - 1 + POSTER_SLIDES.length) % POSTER_SLIDES.length)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0A1628] transition-colors hover:bg-[#F1F5F9]"
+                aria-label="Previous slide"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSlideIndex((i) => (i + 1) % POSTER_SLIDES.length)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white text-[#0A1628] transition-colors hover:bg-[#F1F5F9]"
+                aria-label="Next slide"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-[440px] overflow-hidden rounded-2xl">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${slideIndex * 100}%)` }}
+            >
+              {POSTER_SLIDES.map((slide, sIdx) => (
+                <div key={sIdx} className="w-full shrink-0">
+                  <div className="grid grid-cols-2 gap-3">
+                    {slide.map((file, pIdx) => (
+                      <img
+                        key={file}
+                        src={`/posters/${encodeURIComponent(file)}`}
+                        alt={`Collaboration poster ${sIdx * 4 + pIdx + 1}`}
+                        className="w-full h-auto rounded-lg object-contain"
+                        loading="lazy"
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {POSTER_SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSlideIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all ${
+                  slideIndex === idx ? 'w-7 bg-[#176B4D]' : 'w-2.5 bg-[#CBD5E1] hover:bg-[#94A3B8]'
+                }`}
+              />
             ))}
           </div>
         </div>

@@ -2,11 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
-import { IMPACT_INITIATIVES, IMPACT_PILLARS, SITE } from '../data/siteConfig';
+import { IMPACT_INITIATIVES, IMPACT_PILLARS, SITE, getSavedCmsContent } from '../data/siteConfig';
 
 export default function SocialImpact() {
+  const cms = getSavedCmsContent();
+  const impactPillars = cms?.impactPillars || IMPACT_PILLARS;
+  const impactInitiatives = cms?.impactInitiatives || IMPACT_INITIATIVES;
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = IMPACT_INITIATIVES[activeIndex];
+  const current = impactInitiatives[activeIndex] || impactInitiatives[0];
 
   useEffect(() => {
     document.title = `Social Impact — ${SITE.name}`;
@@ -93,6 +96,43 @@ export default function SocialImpact() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Full-width running strip of Community Empowerment & Direct Support */}
+      <section
+        aria-label="Community impact gallery"
+        className="border-y border-[#DEE7E1] bg-[#F4F7F5] py-8"
+      >
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+          <p className="mb-5 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#526059]">
+            Community Empowerment &amp; Direct Support
+          </p>
+        </div>
+        <div className="overflow-hidden">
+          <div className="flex w-max animate-marquee-x gap-4 px-4">
+            {[
+              { src: '/community-empowerment.jpeg', alt: 'Community Empowerment' },
+              { src: 'https://www.kmunitech.in/videos/firstimg.jpeg', alt: 'Direct Support' },
+              { src: '/community-empowerment.jpeg', alt: 'Community Empowerment' },
+              { src: 'https://www.kmunitech.in/videos/firstimg.jpeg', alt: 'Direct Support' },
+              { src: '/community-empowerment.jpeg', alt: 'Community Empowerment' },
+              { src: 'https://www.kmunitech.in/videos/firstimg.jpeg', alt: 'Direct Support' },
+              { src: '/community-empowerment.jpeg', alt: 'Community Empowerment' },
+              { src: 'https://www.kmunitech.in/videos/firstimg.jpeg', alt: 'Direct Support' },
+            ].map((img, idx) => (
+              <div
+                key={idx}
+                className="flex h-36 w-60 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DEE7E1] bg-white p-1.5"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-full w-full rounded object-cover"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
