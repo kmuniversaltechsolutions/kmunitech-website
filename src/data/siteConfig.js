@@ -295,7 +295,7 @@ export const TEAM = [
     initials: 'PK',
     image: '/pradhosh-km.jpeg',
     email: 'pradhosh10.kmu@gmail.com',
-    linkedin: null,
+    linkedin: 'https://www.linkedin.com/in/pradhosh-km-1b7838342/',
   },
   {
     name: 'Nivetha S',
@@ -312,7 +312,7 @@ export const TEAM = [
     initials: 'VN',
     image: '/vishant-n.jpeg',
     email: 'nvishant.kmu@gmail.com',
-    linkedin: null,
+    linkedin: 'https://www.linkedin.com/in/n-vishant-736391367/',
   },
 
 ];

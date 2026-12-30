@@ -51,7 +51,6 @@ const POSTER_FILES = [
   'WhatsApp Image 2026-12-29 at 9.53.29 AM.jpeg',
   'WhatsApp Image 2026-12-29 at 9.53.30 AM (1).jpeg',
   'WhatsApp Image 2026-12-29 at 9.53.30 AM (2).jpeg',
-  'WhatsApp Image 2026-12-29 at 9.53.30 AM.jpeg',
 ];
 
 const POSTER_SLIDES = Array.from({ length: 6 }, (_, i) =>

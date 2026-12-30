@@ -195,9 +195,9 @@ export default function About() {
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     Email
                   </a>
-                  {member.linkedin && (
+                  {(member.linkedin || TEAM.find((t) => t.name === member.name)?.linkedin) && (
                     <a
-                      href={member.linkedin}
+                      href={member.linkedin || TEAM.find((t) => t.name === member.name)?.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 font-medium text-[#475569] hover:text-[#1D4ED8]"
@@ -256,12 +256,15 @@ export default function About() {
                   {member.focus}
                 </p>
                 {member.email && (
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="mt-3 inline-block truncate font-mono text-[12px] text-[#176B4D] hover:underline"
-                  >
-                    {member.email}
-                  </a>
+                  <div className="mt-4 flex items-center gap-3 border-t border-[#E2E8F0] pt-4 text-[12.5px]">
+                    <a
+                      href={`mailto:${member.email}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-[#475569] hover:text-[#0A1628]"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      Email
+                    </a>
+                  </div>
                 )}
               </div>
             ))}
